@@ -36,6 +36,8 @@ if [ ! -f "$TARGET_DIR/target.conf" ]; then
     usage
 fi
 
+# shellcheck source=version-suffix.sh
+source "$REPO_ROOT/build/version-suffix.sh"
 # shellcheck source=build.conf
 source "$REPO_ROOT/build/build.conf"
 # shellcheck source=/dev/null
@@ -46,6 +48,8 @@ if [ -z "${BASE_TARGET:-}" ] && [ ! -f "$TARGET_DIR/patches/series" ]; then
     echo "Run first: build/fetch-sury-patches.sh $TARGET" >&2
     exit 1
 fi
+# A VERSION_SUFFIX override replaces the suffix written into NEW_VERSION.
+apply_version_suffix || exit 1
 # Space separated lists may be written over several lines in target.conf.
 set -f
 EXTRA_DEB_URLS="$(echo ${EXTRA_DEB_URLS:-})"

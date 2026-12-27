@@ -24,7 +24,8 @@ PHP packages with security fixes for Debian releases that no longer receive them
 > amd64 and more (buster and bullseye also arm64), with more security fixes than a rebuild here would
 > have. The link explains how to add it to apt. ELTS is a service paid for by Freexian's
 > customers; the public repository comes with no guarantee. This repository does not
-> build these three.
+> rebuild these releases' own packaging; for them it builds only the `sury` targets,
+> rebuilding Sury's newer PHP with the fixes added here.
 >
 > deb.sury.org stopped updating Debian 11 bullseye in October 2026 and removes its packages
 > in November 2026 ([announcement](https://codeberg.org/oerdnj/deb.sury.org/issues/95)).
@@ -71,13 +72,13 @@ The commands under ["Installing"](#installing) take four values from this table:
 | `debian8-jessie` | 5.6 | `sury` | `php5.6` |
 | `debian8-jessie` | 7.1 | `sury` | `php7.1` |
 | `debian9-stretch` | 5.6 | `sury` | `php5.6` |
-| `debian9-stretch` | 7.0 | — not built here, use [Freexian ELTS](https://www.freexian.com/lts/extended/docs/how-to-use-extended-lts/) | `php7.0` |
+| `debian9-stretch` | 7.0 | `sury` | `php7.0` |
 | `debian9-stretch` | 7.3 | `sury` | `php7.3` |
 | `debian9-stretch` | 7.4 | `sury` | `php7.4` |
-| `debian10-buster` | 7.3 | — not built here, use [Freexian ELTS](https://www.freexian.com/lts/extended/docs/how-to-use-extended-lts/) | `php7.3` |
+| `debian10-buster` | 7.3 | `sury` | `php7.3` |
 | `debian10-buster` | 5.6 | `sury` | `php5.6` |
 | `debian10-buster` | 7.4 | `sury` | `php7.4` |
-| `debian11-bullseye` | 7.4 | — not built here, use [Freexian ELTS](https://www.freexian.com/lts/extended/docs/how-to-use-extended-lts/) | `php7.4` |
+| `debian11-bullseye` | 7.4 | `sury` | `php7.4` |
 | `ubuntu14.04-trusty` | 5.6 | `sury` | `php5.6` |
 | `ubuntu14.04-trusty` | 7.4 | `sury` | `php7.4` |
 | `ubuntu16.04-xenial` | 5.6 | `sury` | `php5.6` |
@@ -99,10 +100,10 @@ tarball. Every version is the version it was built from (Debian's, Freexian ELTS
 `5.6.40-114+debsuryorg12.1+1+debian10+animaa1` on buster, built from Sury's Debian 12
 `5.6.40-114+debsuryorg12.1+1`.
 
-All targets are built for `amd64`. Five are also built for `arm64`: Debian 10 buster
-PHP 5.6 and 7.4, and Ubuntu 20.04 focal PHP 5.6, 7.2 and 7.4. These are the first releases that
-deb.sury.org no longer builds for. Older releases were rarely run on arm64, and buster's
-own PHP 7.3 already has an arm64 fix from [Freexian ELTS](https://www.freexian.com/lts/extended/).
+All targets are built for `amd64`. Seven are also built for `arm64`: Debian 10 buster
+PHP 5.6, 7.3 and 7.4, Debian 11 bullseye PHP 7.4, and Ubuntu 20.04 focal PHP 5.6, 7.2
+and 7.4. These are the first releases that deb.sury.org no longer builds for. Older
+releases were rarely run on arm64.
 
 ### Components
 
@@ -149,7 +150,7 @@ The apt component says where the source comes from, and therefore what adding it
   even the release's own versions. Tags up to `v2026.10.23.1` shipped that binary
   (on focal too, although focal's own 2:75 would do). Now the `sury` component ships
   `php-common` rebuilt from the same `php-defaults` source with that field removed, as
-  `2:108+debsuryorg12.1+1+animaa1` on every release: Sury's version
+  `2:109+debsuryorg12.1+1+animaa1` on every release: Sury's version
   plus the suffix, so it sorts above his binary and replaces it with a normal
   `apt-get upgrade`. Extensions that an earlier upgrade removed can then be installed
   again (from your own copy; the old repositories are gone).

@@ -1,20 +1,18 @@
 # Patch provenance
 
 No additional patches. The source is Ondřej Surý's complete
-`php7.0 7.0.33-97+debsuryorg12.1+php+1` package (packages.sury.org, built for
-bookworm; the other variants differ only in `debian/changelog`), which carries the
-fixes for CVE-2026-129538, CVE-2026-129496, CVE-2026-129289, CVE-2026-129292,
-CVE-2026-129291, CVE-2026-128090, CVE-2026-126714, CVE-2026-115560,
-CVE-2026-15353, CVE-2026-129506, CVE-2026-128064 and CVE-2026-127960, and the
-earlier bailout mitigation for CVE-2026-109618 and CVE-2026-109619 in
-`debian/patches/0229-Avoid-state-corruption-via-bailout.patch`.
+`php7.0 7.0.33-102+debsuryorg12.1+1` package (packages.sury.org), whose
+`debian/patches/0229-Avoid-state-corruption-via-bailout.patch` fixes CVE-2026-109618 and CVE-2026-109619.
+Since `7.0.33-97` it also has the security fixes Sury backported from PHP 8.2.36, such as CVE-2026-129538 and CVE-2026-129496 (see `debian/changelog`).
+Since `7.0.33-102` it also has the 13 security fixes Sury backported from PHP 8.2.37, such as CVE-2026-151113 and CVE-2026-128988.
 The `.dsc` SHA256 is pinned in `target.conf`.
 
 Changes:
 
 - the secure-DNS telemetry patches `0220` and `0351` are dropped from the series,
-- `php-common` is rebuilt from Sury's `php-defaults` 101+debsuryorg12.1+php+1
+- `php-common` is rebuilt from Sury's `php-defaults` 109+debsuryorg12.1+1
   (`.dsc` SHA256 pinned in `build/build.conf`) without the `Breaks` field of
   `php-common`: it lists older PECL extension packages (`php-apcu (<< 5.1.24-1~)`,
   `php-imagick (<< 3.7.0-12~)`, …) that do not work with PHP 8, and would make apt
-  remove working extensions here.
+  remove working extensions here. The packages need `php-common (>= 2:103~)`,
+  and stretch has 1:49.
